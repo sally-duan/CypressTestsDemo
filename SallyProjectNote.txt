@@ -1,0 +1,20 @@
+1. pay attention to cypress API, a lot of actions can be done specifically 
+2. play with automationteststore.com, like real ecommercce site to practice with
+3. under e2e folder: "npx cypress run" => run every test in headless mode
+npx cypress run --headed (default electron)
+npx cypress run --browser chrome 
+npx cypress run --spec specname.js, for example like below
+C:\Users\randu\source\repos\myCypress> npx cypress run --spec .\cypress\e2e\SallyTest\SallyContactForm.cy.js   
+
+or give folder path to test all thes test files under that folder
+
+a few notes:
+1. cy's .each is returning jquery element so you can use jquery's text(), .attr(), .css() .find() as Cypress's .eacg(callbackfn) 
+is a jquery-wrapped element, not a raw dom element. if you do not use this way then use .then()
+
+2. if you make chromesecurity as false in config, then the other origin from clicking one origin to go to will render just fine
+ if you get element then invoke ('removeAttr', 'target') which often another tab and cypress does not support that. however cypress does
+ not support just visit two different domains in one test.
+
+ 3. multiple report: npm install --save-dev cypress-multi-reporters mocha-junit-reporter
+ consolidate the xml results into one place: npx junit-merge -d cypress/results/junit -O cypress/results/junit/sallyresults.xml
