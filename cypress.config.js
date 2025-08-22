@@ -6,12 +6,16 @@ module.exports = defineConfig({
     baseUrl: "https://example.cypress.io",
     // experimentalOriginDependencies: true,
     experimentalSessionAndOrigin: true,
-    specPattern: ["cypress/e2e/**/*.cy.{js,jsx,ts,tsx}", "cypress/e2e/**/*.js"],
+    specPattern: [
+      "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
+      "cypress/e2e/**/*.js",
+      "cypress/APITesting/**/*.cy.js",
+    ],
     supportFile: "cypress/support/e2e.js",
     setupNodeEvents(on, config) {
       //
     },
-    specPattern: "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
+    // specPattern: "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
     excludeSpecPattern: "cypress/e2e/other/*.js",
     chromeWebSecurity: false,
     defaultCommandTimeout: 10000,
